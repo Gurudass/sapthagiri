@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Out Patient Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #f4f6fb;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #5b6ce1, #6f7df2);
+            color: #fff;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 45px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .nav i {
+            margin-right: 6px;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .patient-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 25px;
+            border-bottom: 1px solid #ddd;
+            margin-top: 20px;
+        }
+
+        .tab {
+            padding: 12px 10px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid #f59e0b;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .button {
+            background: #4b5563;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        .section-title {
+            margin-top: 20px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .field label {
+            font-size: 12px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+        }
+
+        .date-input {
+            position: relative;
+        }
+
+        .date-input i {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="logo">
+            <img src="https://sapthagirihospitals.com/assets/img/logo.jpg" />
+        </div>
+        <div>Out Patient Details</div>
+        <div class="nav">
+            <div><i class="fa fa-home"></i>Home</div>
+            <div><i class="fa fa-gear"></i>Settings</div>
+            <div><i class="fa fa-circle-question"></i>Help</div>
+            <div><i class="fa fa-user"></i>User</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="patient-header">
+                <div class="avatar">B</div>
+                <div id="patient-info-display" style="width: 100%;">
+                    <h2 id="patient-name-display" style="margin-top: 0; margin-bottom: 8px;">Mr. Bibhorkumar</h2>
+                    <div id="patient-details-display" style="color: #555; font-size: 14px;">SH0001069322 &bull; Male &bull; 25Y &bull; +919008731570 &bull; 28/01/2025</div>
+                    <div style="margin-top: 8px;">
+                        <a href="javascript:void(0)" onclick="toggleEdit()" style="color: #2563eb; text-decoration: underline; font-size: 14px; margin-right: 15px;">Edit Patient Details</a>
+                        <a href="javascript:void(0)" style="color: #2563eb; text-decoration: underline; font-size: 14px;">Edit Communication Settings</a>
+                    </div>
+                </div>
+                
+                <div id="patient-info-edit" style="display: none; flex-direction: column; gap: 10px; width: 100%;">
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input id="edit-name" value="Mr. Bibhorkumar" style="font-size: 18px; font-weight: bold; padding: 6px; border: 1px solid #ddd; border-radius: 4px; width: 300px;" />
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                        <input id="edit-id" value="SH0001069322" style="padding: 6px; border: 1px solid #ddd; border-radius: 4px; width: 140px;" />
+                        <span>&bull;</span>
+                        <input id="edit-gender" value="Male" style="padding: 6px; border: 1px solid #ddd; border-radius: 4px; width: 80px;" />
+                        <span>&bull;</span>
+                        <input id="edit-age" value="25Y" style="padding: 6px; border: 1px solid #ddd; border-radius: 4px; width: 80px;" />
+                        <span>&bull;</span>
+                        <input id="edit-phone" value="+919008731570" style="padding: 6px; border: 1px solid #ddd; border-radius: 4px; width: 150px;" />
+                        <span>&bull;</span>
+                        <input id="edit-date" value="28/01/2025" style="padding: 6px; border: 1px solid #ddd; border-radius: 4px; width: 120px;" />
+                    </div>
+                    <div>
+                        <button onclick="saveEdit()" style="background: #2563eb; color: #fff; padding: 6px 16px; border: none; border-radius: 4px; cursor: pointer;">Save</button>
+                        <button onclick="cancelEdit()" style="background: #e5e7eb; color: #333; padding: 6px 16px; border: none; border-radius: 4px; cursor: pointer; margin-left: 10px;">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab">Appointments</div>
+                <div class="tab active">Registration</div>
+                <div class="tab">Billing</div>
+                <div class="tab">Triage / Nurse Assessment</div>
+                <div class="tab">Initial Assessment</div>
+                <div class="tab">Consultation</div>
+                <div class="tab">Order</div>
+            </div>
+
+            <div class="top-actions">
+                <div style="font-size: 18px; font-weight: 600; color: #333;">Registration</div>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <button class="button">Add New Visit</button>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 13px; color: #555;">Active Visits</span>
+                        <select style="padding: 6px 10px; border-radius: 4px; border: 1px solid #ddd; outline: none; background: #fff;">
+                            <option>--select--</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 13px; color: #555;">Inactive Visits</span>
+                        <select style="padding: 6px 10px; border-radius: 4px; border: 1px solid #ddd; outline: none; background: #fff;">
+                            <option>--select--</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">BASIC INFORMATION</div>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>Title *</label>
+                    <select>
+                        <option>Mr.</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>First Name *</label>
+                    <input value="Bibhorkumar" />
+                </div>
+                <div class="field">
+                    <label>Middle Name</label>
+                    <input placeholder="Enter Middle Name" />
+                </div>
+                <div class="field">
+                    <label>Last Name</label>
+                    <input placeholder="Enter Last Name" />
+                </div>
+
+                <div style="grid-column: span 4; display: flex; gap: 15px;">
+                    <div class="field" style="flex: 1;">
+                        <label>Mobile *</label>
+                        <input value="+919008731570" />
+                    </div>
+                    <div class="field date-input" style="flex: 1;">
+                        <label>Date of Birth</label>
+                        <input placeholder="DD-MM-YYYY" />
+                        <i class="fa fa-calendar"></i>
+                    </div>
+                    <div class="field" style="display: flex; gap: 10px; flex: 1.2;">
+                        <div style="flex: 1;">
+                            <label>Age *</label>
+                            <input value="25" />
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="opacity: 0;">Unit</label>
+                            <select>
+                                <option>Years</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field" style="flex: 1;">
+                        <label>Gender *</label>
+                        <select>
+                            <option>Male</option>
+                        </select>
+                    </div>
+                    <div class="field" style="flex: 1.2;">
+                        <label>Additional Phone</label>
+                        <input placeholder="+919999999999" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Next of Kin Name</label>
+                    <input placeholder="Enter Next of Kin Name" />
+                </div>
+                <div class="field">
+                    <label>Next of Kin Relation</label>
+                    <input placeholder="Enter Next of Kin Relation" />
+                </div>
+                <div class="field">
+                    <label>Next of Kin Phone No.</label>
+                    <input placeholder="+919999999999" />
+                </div>
+
+                <div class="field">
+                    <label>Next of Kin Address</label>
+                    <input placeholder="Enter Next of Kin Address" />
+                </div>
+                <div class="field">
+                    <label>Patient Category *</label>
+                    <select>
+                        <option>GENERAL</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleEdit() {
+            document.getElementById('patient-info-display').style.display = 'none';
+            document.getElementById('patient-info-edit').style.display = 'flex';
+        }
+
+        function cancelEdit() {
+            document.getElementById('patient-info-display').style.display = 'block';
+            document.getElementById('patient-info-edit').style.display = 'none';
+        }
+
+        function saveEdit() {
+            const name = document.getElementById('edit-name').value;
+            const id = document.getElementById('edit-id').value;
+            const gender = document.getElementById('edit-gender').value;
+            const age = document.getElementById('edit-age').value;
+            const phone = document.getElementById('edit-phone').value;
+            const date = document.getElementById('edit-date').value;
+
+            document.getElementById('patient-name-display').innerText = name;
+            document.getElementById('patient-details-display').innerHTML = `${id} &bull; ${gender} &bull; ${age} &bull; ${phone} &bull; ${date}`;
+
+            cancelEdit();
+        }
+    </script>
+</body>
+
+</html>
